@@ -2,7 +2,7 @@
 // display vocabulary (keycaps, ring/swatch colours). This is domain data the
 // inventory, map-display, and recorder features all read, so it lives in one
 // home and every consumer imports it. Pure and framework-free.
-import type { ItemDims } from "../calculator/session";
+import type { ItemDims } from "../../calculator/session";
 
 // A selectable item shape: its dims plus a display label. `long` ≥ `short`;
 // both orientations are considered by the solver.

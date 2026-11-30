@@ -1,6 +1,6 @@
 import type { CSSProperties, PointerEvent } from "react";
-import { SIZE, range } from "../grid";
-import { cellKey } from "../calculator/session";
+import { SIZE, range } from "../../grid";
+import { cellKey } from "../../calculator/session";
 import type { DragSize } from "./useMapPaint";
 import "./map-input.css";
 

@@ -7,9 +7,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { ResultGrid } from "./ResultGrid";
-import type { Evaluation } from "../calculator/session";
-import type { Cell } from "../calculator/cell-state";
-import { emptyGrid } from "../grid";
+import type { Evaluation } from "../../calculator/session";
+import type { Cell } from "../../calculator/cell-state";
+import { emptyGrid } from "../../grid";
 
 afterEach(cleanup);
 

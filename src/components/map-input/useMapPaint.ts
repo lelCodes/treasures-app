@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Dispatch, PointerEvent, SetStateAction } from "react";
-import { fillRect } from "../calculator/session";
+import { fillRect } from "../../calculator/session";
 
 // Live size readout for the current drag-rectangle, shown by the pointer once any
 // side exceeds a few cells. `transform` places it in the quadrant opposite the

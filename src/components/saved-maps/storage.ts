@@ -3,7 +3,7 @@
 // draw is worth saving (non-empty, not a placement-independent duplicate); the
 // storage read/write are the only side effects and both tolerate a blocked
 // localStorage (file:// origins), so the module stays importable in Node.
-import { mapSignature } from "../grid";
+import { mapSignature } from "../../grid";
 
 // localStorage key. Namespaced so it can coexist with a host app's own keys.
 export const SAVED_MAPS_KEY = "mogo-saved-maps";

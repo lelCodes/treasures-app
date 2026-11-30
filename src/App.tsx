@@ -2,14 +2,14 @@ import { useRef, useState } from "react";
 import "./App.css";
 import { BackLink, ThemeSwitcher, useTheme } from "@lelcodes/ui";
 import { centerGrid, emptyGrid } from "./grid";
-import { SavedMaps, useSavedMaps } from "./saved-maps";
-import { InputGrid, useMapPaint } from "./map-input";
-import { FoundKeptTable, ITEM_TYPES, ItemStatusTable, ItemSteppers } from "./inventory";
+import { SavedMaps, useSavedMaps } from "./components/saved-maps";
+import { InputGrid, useMapPaint } from "./components/map-input";
+import { FoundKeptTable, ITEM_TYPES, ItemStatusTable, ItemSteppers } from "./components/inventory";
 import { useDigSession } from "./session";
-import { Picker, usePicker } from "./recorder";
-import { ResultGrid } from "./map-display";
+import { Picker, usePicker } from "./components/recorder";
+import { ResultGrid } from "./components/map-display";
 import { GopherFoot, MapStateExport, SavedMapsExport, gopherOverlay } from "./dev";
-import { About } from "./about";
+import { About } from "./components/about";
 import { cellKey, nextDigCode, partGlyphForFootprint, type DigCode } from "./calculator/session";
 
 function App() {

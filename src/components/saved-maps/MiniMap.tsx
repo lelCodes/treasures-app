@@ -1,4 +1,4 @@
-import { boundingBox, range } from "../grid";
+import { boundingBox, range } from "../../grid";
 
 // Non-interactive terrain preview (bounding-box cropped) — the face of a saved-
 // map card. Styled by saved-maps.css (`.mini-map` / `.mini-cell`), which the

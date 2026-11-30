@@ -60,14 +60,14 @@ src/
   calculator/          # Pure decision engine (solver, footprint, elimination, session, …)
   session/             # The coupled state machine — pure reducer + useDigSession hook
 
-  # ---- features / cohesion modules ----
-  theme/               # Terminal themes (palette + useTheme + switcher)
-  map-input/           # Editable input grid (click-cycle + drag-paint)
-  map-display/         # Solve-mode board + legend (+ overlay slot)
-  inventory/           # Item catalog + status table + steppers
-  recorder/            # Right-click item/part picker modal
-  saved-maps/          # Persisted map carousel
-  about/               # About panel (footer toggle + sidebar)
+  # ---- features / cohesion modules (UI) ----
+  components/
+    map-input/         # Editable input grid (click-cycle + drag-paint)
+    map-display/       # Solve-mode board + legend (+ overlay slot)
+    inventory/         # Item catalog + status table + steppers
+    recorder/          # Right-click item/part picker modal
+    saved-maps/        # Persisted map carousel
+    about/             # About panel (footer toggle + sidebar)
 
   # ---- the one release-detachable feature (dropped from prod) ----
   dev/                 # gopher / capture — behind import.meta.env.DEV

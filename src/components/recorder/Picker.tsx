@@ -5,7 +5,7 @@ import {
   partLayout,
   viableGlyphs,
   type DigCode,
-} from "../calculator/session";
+} from "../../calculator/session";
 import { KEYCAPS, type ItemType } from "../inventory";
 import type { PickerAnchor } from "./usePicker";
 import "./recorder.css";

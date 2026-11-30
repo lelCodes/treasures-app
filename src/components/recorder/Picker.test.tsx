@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Picker } from "./Picker";
 import { ITEM_TYPES } from "../inventory";
 import type { PickerAnchor } from "./usePicker";
-import type { DigCode } from "../calculator/session";
+import type { DigCode } from "../../calculator/session";
 
 afterEach(cleanup);
 

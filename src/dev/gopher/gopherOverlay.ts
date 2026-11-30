@@ -1,4 +1,4 @@
-import type { OverlaySlot } from "../../map-display";
+import type { OverlaySlot } from "../../components/map-display";
 
 // Dev-only overlay slot: paints the gopher glyphs + a gold background for a
 // gopher-tagged cell. The map-display core never names gophers; it just hands

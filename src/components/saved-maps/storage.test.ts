@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emptyGrid } from "../grid";
+import { emptyGrid } from "../../grid";
 import { appendMap } from "./storage";
 
 // A fresh grid with the given cells set to `v` (default soil).

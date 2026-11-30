@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import type { CSSProperties, MouseEvent, PointerEvent, ReactNode } from "react";
-import { boundingBox, range } from "../grid";
-import { cellKey, type DigCode, type Evaluation } from "../calculator/session";
+import { boundingBox, range } from "../../grid";
+import { cellKey, type DigCode, type Evaluation } from "../../calculator/session";
 import { FORCED_COLOR, KEYCAPS, itemColor } from "../inventory";
 import { DIG_GLYPH, MAP_LEGEND, TERRAIN_GLYPH, ringShadow } from "./legend";
 import "./map-display.css";
