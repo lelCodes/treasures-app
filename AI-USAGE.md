@@ -1,12 +1,12 @@
 # AI Usage
 
-**98.8% AI, 1.2% human**, by lines added since the baseline commit.
+**99.8% AI, 0.2% human**, by lines added since the baseline commit.
 
 | Measure | Lines added |
 |---|---|
-| **By Claude** | 670 |
+| **By Claude** | 3,954 |
 | **By the author** | 8 |
-| **Total since baseline** | 678 |
+| **Total since baseline** | 3,962 |
 
 Baseline commit `de90f51` (2026-10-05). Regenerate with `node scripts/ai-attribution.mjs`.
 
@@ -14,6 +14,7 @@ Baseline commit `de90f51` (2026-10-05). Regenerate with `node scripts/ai-attribu
 
 | Change type | Commits | By Claude | By the author |
 |---|---|---|---|
+| `refactor` | 1 | 3,284 | 0 |
 | `fix` | 5 | 294 | 0 |
 | `release` | 1 | 236 | 0 |
 | `unlabeled` | 2 | 69 | 8 |
@@ -45,4 +46,4 @@ Baseline commit `de90f51` (2026-10-05). Regenerate with `node scripts/ai-attribu
 - `src/calculator/fixtures/**`
 - `scripts/ai-attribution.mjs`
 
-_Generated 2026-11-21 23:49:53Z.
+_Generated 2026-11-30 03:26:25Z.
