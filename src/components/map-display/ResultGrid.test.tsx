@@ -7,7 +7,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { ResultGrid } from "./ResultGrid";
-import type { Evaluation } from "../../calculator/session";
+import type { Evaluation, ItemDims } from "../../calculator/session";
 import type { Cell } from "../../calculator/cell-state";
 import { emptyGrid } from "../../grid";
 
@@ -40,7 +40,11 @@ function baseResult(over: Partial<Evaluation> = {}): Evaluation {
   };
 }
 
-function renderGrid(over: Partial<Evaluation> = {}, onCellClick = vi.fn()) {
+function renderGrid(
+  over: Partial<Evaluation> = {},
+  onCellClick = vi.fn(),
+  items: ItemDims[] = [{ long: 2, short: 1 }],
+) {
   return render(
     <ResultGrid
       grid={twoSoilCells().grid}
@@ -49,6 +53,7 @@ function renderGrid(over: Partial<Evaluation> = {}, onCellClick = vi.fn()) {
       overlay={new Map()}
       onCellClick={onCellClick}
       onCellContextMenu={vi.fn()}
+      items={items}
     />,
   );
 }
@@ -152,6 +157,7 @@ describe("ResultGrid hit-twice badge (#16)", () => {
         overlay={new Map()}
         onCellClick={vi.fn()}
         onCellContextMenu={vi.fn()}
+        items={[]}
       />,
     );
     expect(byKey(0, 0).querySelector(".hit-twice")?.textContent).toBe("×2");
@@ -160,5 +166,27 @@ describe("ResultGrid hit-twice badge (#16)", () => {
   it("leaves a recommended soil cell without the badge", () => {
     renderGrid({ top: new Set(["0,1"]), eliminated: new Set() });
     expect(byKey(0, 1).querySelector(".hit-twice")).toBeNull();
+  });
+});
+
+describe("ResultGrid legend: possible item edge row", () => {
+  const edgeRow = () => screen.queryByText("1 / 2 hits possible item edge");
+
+  it("hides the row when no 1×4 or 2×4 item is in play", () => {
+    renderGrid({}, vi.fn(), [
+      { long: 2, short: 1 },
+      { long: 3, short: 3 },
+    ]);
+    expect(edgeRow()).toBeNull();
+  });
+
+  it("shows the row for a 1×4 item", () => {
+    renderGrid({}, vi.fn(), [{ long: 4, short: 1 }]);
+    expect(edgeRow()).not.toBeNull();
+  });
+
+  it("shows the row for a 2×4 item", () => {
+    renderGrid({}, vi.fn(), [{ long: 4, short: 2 }]);
+    expect(edgeRow()).not.toBeNull();
   });
 });

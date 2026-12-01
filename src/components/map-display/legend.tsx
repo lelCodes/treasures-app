@@ -15,7 +15,8 @@ export function ringShadow(color: string): string {
 
 // Legend for the result-mode map. Paired glyphs read soil / rock; #️⃣ stands in
 // for any nonzero number (a found item's index).
-export const MAP_LEGEND: { icon: ReactNode; label: string }[] = [
+// `lengthFour` marks an entry that only applies when a 1×4 or 2×4 item is in play.
+export const MAP_LEGEND: { icon: ReactNode; label: string; lengthFour?: boolean }[] = [
   {
     icon: (
       <>
@@ -27,7 +28,7 @@ export const MAP_LEGEND: { icon: ReactNode; label: string }[] = [
   { icon: "⛏️ / ⚒️", label: "recommended hit - ×2 means hit twice" },
   { icon: "🟪 / 🟣", label: "1 / 2 hits guaranteed item - item TBD" },
   { icon: "🟥 / 🔴", label: "unviable hit" },
-  { icon: "🟧 / 🟠", label: "1 / 2 hits possible item edge" },
+  { icon: "🟧 / 🟠", label: "1 / 2 hits possible item edge", lengthFour: true },
   { icon: "🟩 / 🟢", label: "1 / 2 hits found item - border color matches item" },
   { icon: "0️⃣ / #️⃣", label: "no / found item" },
 ];

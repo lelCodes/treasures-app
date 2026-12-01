@@ -225,6 +225,7 @@ function App() {
                   onCellClick={cycleDig}
                   onCellContextMenu={openPicker}
                   overlaySlot={import.meta.env.DEV ? gopherOverlay : undefined}
+                  items={expandedItems}
                 />
               </div>
             )

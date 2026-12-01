@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import type { CSSProperties, MouseEvent, PointerEvent, ReactNode } from "react";
 import { boundingBox, range } from "../../grid";
-import { cellKey, type DigCode, type Evaluation } from "../../calculator/session";
+import { cellKey, type DigCode, type Evaluation, type ItemDims } from "../../calculator/session";
 import { FORCED_COLOR, KEYCAPS, itemColor } from "../inventory";
 import { DIG_GLYPH, MAP_LEGEND, TERRAIN_GLYPH, ringShadow } from "./legend";
 import "./map-display.css";
@@ -33,6 +33,7 @@ interface ResultGridProps {
   onCellClick: (e: MouseEvent, r: number, c: number) => void;
   onCellContextMenu: (e: MouseEvent, r: number, c: number) => void;
   overlaySlot?: OverlaySlot;
+  items: ItemDims[];
 }
 
 // The solve-mode board: the terrain grid overlaid with the solver's per-cell
@@ -47,6 +48,7 @@ export function ResultGrid({
   onCellClick,
   onCellContextMenu,
   overlaySlot,
+  items,
 }: ResultGridProps) {
   // A cell acts on pointer release, not on `click`: iOS Safari dispatches the
   // second of two rapid clicks against the first one's target, so a click-driven
@@ -187,17 +189,19 @@ export function ResultGrid({
       </div>
 
       <div className="map-legend" aria-label="map legend">
-        {MAP_LEGEND.map(({ icon, label }) => (
-          <div key={label} className="legend-item">
-            <span className="legend-icon" aria-hidden="true">
-              {icon}
-            </span>
-            <span className="legend-sep" aria-hidden="true">
-              •
-            </span>
-            <span>{label}</span>
-          </div>
-        ))}
+        {MAP_LEGEND.filter((e) => !e.lengthFour || items.some((d) => d.long === 4)).map(
+          ({ icon, label }) => (
+            <div key={label} className="legend-item">
+              <span className="legend-icon" aria-hidden="true">
+                {icon}
+              </span>
+              <span className="legend-sep" aria-hidden="true">
+                •
+              </span>
+              <span>{label}</span>
+            </div>
+          ),
+        )}
       </div>
     </>
   );
