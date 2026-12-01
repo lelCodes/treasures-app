@@ -62,20 +62,40 @@ button.cell.nodig {
 /* Non-goal cells: revealed-empty 0-cells and red eliminated cells. They stay
    clickable but recede like a disabled button so viable/located cells lead;
    hover restores the full-strength "enabled" look. Once the puzzle is solved
-   (or the map is fully located) they fade further still. */
+   (or the map is fully located) they fade further still.
+   Cell opacity is avoided on purpose: it blends the emoji into the
+   theme-tinted cell background and shifts its hue (🟥 drifts toward 🟧 on warm
+   themes). Instead a bg-coloured veil fades the cell fill and ring, and the
+   glyph sits above the veil, dimmed by brightness alone, which keeps its hue. */
 .cell.empty,
 .cell.eliminated {
-  opacity: var(--cell-fade-searching);
+  --fade: var(--cell-fade-searching);
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--bg);
+    opacity: calc(1 - var(--fade));
+    pointer-events: none;
+  }
+
+  .glyph {
+    position: relative;
+    filter: brightness(calc(0.5 + var(--fade) / 2));
+  }
 }
 
 .grid.solved .cell.empty,
 .grid.solved .cell.eliminated {
-  opacity: var(--cell-fade-solved);
+  --fade: var(--cell-fade-solved);
 }
 
 button.cell.empty:hover,
 button.cell.eliminated:hover {
-  opacity: 1;
+  --fade: 1;
 }
 
 /* Possible edge of a found-but-unresolved item — ringed orange, glyph 🟠/🟧.
