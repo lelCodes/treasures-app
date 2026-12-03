@@ -46,4 +46,4 @@ Baseline commit `de90f51` (2026-10-05). Regenerate with `node scripts/ai-attribu
 - `src/calculator/fixtures/**`
 - `scripts/ai-attribution.mjs`
 
-_Generated 2026-12-01 00:38:29Z.
+_Generated 2026-12-03 21:41:41Z.
